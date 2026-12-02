@@ -9,8 +9,9 @@ export const site = {
   name: "Light More Dark",
   tagline: "A collective",
   email: "hello@lightmoredark.com",
+  instagram: "lightmoredark_",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/lightmoredark_/" },
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },
   ],

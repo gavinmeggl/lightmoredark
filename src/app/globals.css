@@ -65,8 +65,9 @@ button { font: inherit; color: inherit; }
 }
 .tab:hover { background: #000; color: #fff; }
 .tab.on { background: var(--grey); color: #fff; }
-.tab-end { border-right: 0; border-left: var(--line); margin-left: auto; }
-.tab-end + .tab, .tab:has(+ .tab-end) { border-right: 0; }
+.tab-end { border-left: var(--line); margin-left: auto; text-transform: none; }
+.tab:has(+ .tab-end) { border-right: 0; }
+.tab-end + .tab { border-right: 0; }
 
 /* ── Hero ─────────────────────────────── */
 .hero {
@@ -179,6 +180,7 @@ button { font: inherit; color: inherit; }
   :root { --m: 10px; --bar: 38px; --nav: 52px; }
   .announce { font-size: 11px; }
   .tab { font-size: 15px; padding: 0 18px; }
+  .tab-end { text-transform: none; }
   .band { padding: 32px 14px; }
   .cards { gap: 10px; }
   .card { padding: 12px 12px 10px; border-width: 2px; }

@@ -48,7 +48,15 @@ export default function Frame() {
             {t.label}
           </Link>
         ))}
-        <a className="tab tab-end" href={`mailto:${site.email}`}>
+        <a
+          className="tab tab-end"
+          href={`https://www.instagram.com/${site.instagram}/`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          @{site.instagram} <span aria-hidden="true">↗</span>
+        </a>
+        <a className="tab" href={`mailto:${site.email}`}>
           Contact <span aria-hidden="true">›</span>
         </a>
       </nav>
