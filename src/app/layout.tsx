@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Bowlby_One, Space_Mono } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { VT323, Silkscreen } from "next/font/google";
+import Taskbar from "@/components/Taskbar";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--font-display" });
-const mono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-mono" });
+const pixel = VT323({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
+const blocky = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-blocky" });
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s — ${site.name}` },
@@ -15,11 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${pixel.variable} ${blocky.variable}`}>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <main className="desktop">{children}</main>
+        <Taskbar />
       </body>
     </html>
   );

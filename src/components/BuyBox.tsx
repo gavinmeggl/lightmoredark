@@ -46,7 +46,7 @@ export default function BuyBox({ p }: { p: Product }) {
             key={s}
             role="radio"
             aria-checked={size === s}
-            className={size === s ? "on" : ""}
+            className={`btn size ${size === s ? "pressed" : ""}`}
             onClick={() => setSize(s)}
             disabled={!shopOpen || p.soldOut}
           >

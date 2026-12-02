@@ -1,6 +1,7 @@
 import type { Video } from "@/content/site";
 import Placeholder from "./Placeholder";
 
+// Styled like an old desktop media player.
 export default function VideoCard({ v, seed = 0 }: { v: Video; seed?: number }) {
   const src = v.youtubeId
     ? `https://www.youtube-nocookie.com/embed/${v.youtubeId}`
@@ -9,8 +10,11 @@ export default function VideoCard({ v, seed = 0 }: { v: Video; seed?: number }) 
       : null;
 
   return (
-    <article className="video">
-      <div className="video-frame">
+    <article className="win player">
+      <div className="titlebar small">
+        <span className="titlebar-text">▶ {v.title}</span>
+      </div>
+      <div className="player-screen">
         {src ? (
           <iframe
             src={src}
@@ -20,13 +24,17 @@ export default function VideoCard({ v, seed = 0 }: { v: Video; seed?: number }) 
             allowFullScreen
           />
         ) : (
-          <Placeholder label={`▶ ${v.title}`} seed={seed} />
+          <Placeholder label="No signal" seed={seed} />
         )}
       </div>
-      <div className="video-meta">
-        <h3>{v.title}</h3>
-        <span className="chip">{v.category}</span>
-        {v.year && <span className="year">{v.year}</span>}
+      <div className="player-controls">
+        <span className="btn mini" aria-hidden="true">▶</span>
+        <span className="btn mini" aria-hidden="true">■</span>
+        <span className="seek bevel-in" aria-hidden="true"><span /></span>
+        <span className="player-meta">
+          {v.category.toUpperCase()}
+          {v.year && ` · ${v.year}`}
+        </span>
       </div>
     </article>
   );
