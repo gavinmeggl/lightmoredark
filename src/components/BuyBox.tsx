@@ -9,14 +9,14 @@ export default function BuyBox({ p }: { p: Product }) {
 
   let cta: React.ReactNode;
   if (!shopOpen) {
-    cta = <span className="btn disabled">Coming soon</span>;
+    cta = <span className="cta disabled">Coming soon</span>;
   } else if (p.soldOut) {
-    cta = <span className="btn disabled">Sold out</span>;
+    cta = <span className="cta disabled">Sold out</span>;
   } else if (!size) {
-    cta = <span className="btn disabled">Pick a size</span>;
+    cta = <span className="cta disabled">Pick a size</span>;
   } else if (link) {
     cta = (
-      <a className="btn" href={link}>
+      <a className="cta" href={link}>
         Buy now — {currency}
         {p.price}
       </a>
@@ -24,7 +24,7 @@ export default function BuyBox({ p }: { p: Product }) {
   } else {
     cta = (
       <a
-        className="btn"
+        className="cta"
         href={`mailto:${site.email}?subject=${encodeURIComponent(`Order: ${p.name} (${size})`)}`}
       >
         Order by email — {currency}
@@ -46,7 +46,7 @@ export default function BuyBox({ p }: { p: Product }) {
             key={s}
             role="radio"
             aria-checked={size === s}
-            className={`btn size ${size === s ? "pressed" : ""}`}
+            className={size === s ? "on" : ""}
             onClick={() => setSize(s)}
             disabled={!shopOpen || p.soldOut}
           >

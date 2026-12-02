@@ -1,15 +1,14 @@
 import Link from "next/link";
+import { Emblem } from "@/components/Logo";
 
 export default function NotFound() {
   return (
-    <div className="bsod">
-      <p className="bsod-title"> LMD </p>
-      <p>A fatal exception 404 has occurred. The page you requested could not be found.</p>
-      <p>* It may have gone dark.</p>
-      <p>* Press any link below to return to the light.</p>
-      <p>
-        <Link href="/">Return to desktop _</Link>
-      </p>
-    </div>
+    <section className="hero">
+      <Emblem size={200} />
+      <h1 className="hero-title">404 — Too dark in here</h1>
+      <Link href="/" className="cta">
+        Back to the light
+      </Link>
+    </section>
   );
 }

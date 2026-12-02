@@ -1,8 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
 import Media from "@/components/Media";
-import Window from "@/components/Window";
-import { ShirtIcon } from "@/components/Icons";
 import { getProduct, products } from "@/content/site";
 
 export function generateStaticParams() {
@@ -21,17 +20,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const imgs = p.images.length ? p.images : [undefined, undefined];
 
   return (
-    <Window
-      title={`${p.name} — Properties`}
-      icon={<ShirtIcon size={16} />}
-      address={`C:\\LMD\\Shop\\${p.slug}`}
-      closeHref="/shop"
-      className="page-win"
-    >
+    <section className="band">
+      <Link href="/shop" className="back">
+        ‹ Back to shop
+      </Link>
       <div className="pdp">
         <div className="pdp-imgs">
           {imgs.map((src, i) => (
-            <div key={i} className="pdp-img bevel-in">
+            <div key={i} className="item-img">
               <Media src={src} alt={`${p.name} ${i + 1}`} seed={i + 1} sizes="(max-width: 900px) 100vw, 55vw" />
             </div>
           ))}
@@ -41,6 +37,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <BuyBox p={p} />
         </div>
       </div>
-    </Window>
+    </section>
   );
 }

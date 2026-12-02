@@ -14,12 +14,8 @@ export const site = {
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },
   ],
-  ticker: [
-    "LIGHT MORE DARK",
-    "PHOTO / VIDEO / BMX / CLOTH",
-    "SHOOT IT. RIDE IT. WEAR IT.",
-    "FIRST DROP COMING SOON",
-  ],
+  // Thin bar across the top of every page.
+  announcement: "FIRST DROP COMING SOON — LIGHT MORE DARK",
 };
 
 export type Photo = {
@@ -115,7 +111,7 @@ export const products: Product[] = [
     sizes: ["S", "M", "L", "XL"],
     description:
       "450gsm brushed fleece. Glow-in-the-dark screen print. Double-lined hood, no drawcords.",
-    tag: "GLOWS",
+    tag: "GLOW IN THE DARK",
   },
   {
     slug: "light-tee-bone",

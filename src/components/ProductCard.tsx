@@ -4,25 +4,21 @@ import { currency, shopOpen, type Product } from "@/content/site";
 
 export default function ProductCard({ p, seed = 0 }: { p: Product; seed?: number }) {
   return (
-    <Link href={`/shop/${p.slug}`} className="product">
-      <div className="product-img bevel-in">
-        <Media src={p.images[0]} alt={p.name} seed={seed} />
-        {!shopOpen ? (
-          <span className="sticker">SOON</span>
-        ) : p.soldOut ? (
-          <span className="sticker sold">SOLD OUT</span>
-        ) : (
-          p.tag && <span className="sticker">{p.tag}</span>
-        )}
+    <Link href={`/shop/${p.slug}`} className="card">
+      <div className="pills">
+        {!shopOpen && <span className="pill blue">Coming soon</span>}
+        {shopOpen && p.soldOut && <span className="pill red">Sold out</span>}
+        {p.tag && <span className="pill green">{p.tag}</span>}
       </div>
-      <div className="product-meta">
-        <span className="product-name">{p.name}</span>
-        <span>
-          {currency}
-          {p.price}
-        </span>
+      <div className="card-img">
+        <Media src={p.images[0]} alt={p.name} seed={seed} sizes="(max-width: 700px) 50vw, 25vw" />
       </div>
-      <small>{p.colorway}</small>
+      <h3 className="card-title">{p.name}</h3>
+      <p className="card-sub">{p.colorway}</p>
+      <p className="card-price">
+        {currency}
+        {p.price}
+      </p>
     </Link>
   );
 }
