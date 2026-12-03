@@ -27,15 +27,11 @@ export type Photo = {
 };
 
 export const photos: Photo[] = [
-  { title: "Streetlight #1", place: "Downtown", tall: true },
-  { title: "Golden Hour", place: "Rooftop" },
-  { title: "Crew Portrait", place: "The Yard" },
-  { title: "After Dark", place: "Underpass", tall: true },
-  { title: "Flash Out", place: "Parking Lot" },
-  { title: "Long Exposure", place: "Highway 1" },
-  { title: "Basement Show", place: "Somewhere", tall: true },
-  { title: "Morning Fog", place: "The Park" },
-  { title: "Neon", place: "Corner Store" },
+  { src: "/media/photo/tree-tuck.jpg", title: "Tree Tuck" },
+  { src: "/media/photo/over-the-water.jpg", title: "Over The Water" },
+  { src: "/media/photo/arms-out.jpg", title: "Arms Out", tall: true },
+  { src: "/media/photo/jam-day.jpg", title: "Jam Day" },
+  { src: "/media/photo/roof-rack.jpg", title: "Roof Rack" },
 ];
 
 export type Video = {

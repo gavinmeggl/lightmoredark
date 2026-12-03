@@ -25,7 +25,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
       <div className="items">
         {photos.map((p, i) => (
           <button key={i} className="item" onClick={() => setOpen(i)} aria-label={`Open ${p.title}`}>
-            <span className="item-img">
+            <span className="item-img photo">
               <Media src={p.src} alt={p.title} seed={i} sizes="(max-width: 700px) 50vw, 33vw" />
             </span>
             <span className="item-title">{p.title}</span>
